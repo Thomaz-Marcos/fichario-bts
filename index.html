@@ -1057,6 +1057,34 @@
   .creditos{max-width:1040px;margin:28px auto 40px;padding:0 24px;color:#c9b2f2;font-size:.8rem}
   .creditos summary{cursor:pointer;opacity:.7;width:max-content}
   .creditos p{margin:8px 0 0;line-height:1.6}.creditos a{color:#ffd6ea}
+  /* ===== celular pequeno (até 480px): mais espaço, abas em 2 linhas, recado compacto ===== */
+  @media (max-width:480px){
+    main{padding-left:8px;padding-right:8px}
+    .folha{padding:24px 14px 28px 14px;border-radius:16px}
+    main > .folha{border-top-left-radius:16px}
+    .folha::before{display:none}
+    .folha .dica{font-size:.98rem;margin-bottom:20px}
+    .hoje > *,.hoje-lado > *,.card-dia > *{min-width:0}
+    .card-dia{padding:12px 14px 12px 8px;gap:10px}
+    .card-dia canvas{width:60px;height:90px}
+    .pockets{gap:12px}
+    .pc-texto{padding:12px 11px}
+    .pc-texto.grupo b{font-size:2rem}
+    .pc-texto.grupo .hangul{font-size:.9rem;margin-top:4px}
+    .pc-texto.grupo p{font-size:.72rem;line-height:1.3}
+    .dedicatoria b{font-size:1.7rem}
+    .dedicatoria p{font-size:.85rem}
+    .abas-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px 8px 8px}
+    .abas a,.abas a[aria-current="true"]{text-align:center;border-radius:10px;padding:10px 4px;margin:0;font-size:.82rem;min-height:0}
+    .abas a[aria-current="true"]{box-shadow:0 0 0 2px var(--lilas)}
+    .abas a small,.abas a .n{display:none}
+    .recado,.recado.dir{left:8px;right:8px;bottom:8px;max-width:none;gap:0}
+    .recado canvas{width:52px;height:78px}
+    .recado .balao{flex:1;min-width:0;padding:10px 12px;margin-bottom:34px}
+    .recado-frase{font-size:.9rem;line-height:1.35}
+    .recado-fonte,.recado-niver{font-size:.75rem!important}
+    .recado-outro{padding:7px 12px;font-size:.78rem}
+  }
 </style>
 </head>
 <body><script>if(location.protocol==="file:")document.documentElement.classList.add("arquivo")</script>
