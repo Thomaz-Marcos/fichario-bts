@@ -1085,6 +1085,9 @@
     .recado-fonte,.recado-niver{font-size:.75rem!important}
     .recado-outro{padding:7px 12px;font-size:.78rem}
   }
+  .rodape-botoes{flex-wrap:wrap;justify-content:flex-end}
+  .som.ajuste{border-color:#ffd34a;color:#ffd34a}
+  .som.ajuste[hidden]{display:none}
 </style>
 </head>
 <body><script>if(location.protocol==="file:")document.documentElement.classList.add("arquivo")</script>
@@ -1136,7 +1139,7 @@
         <div class="grupos-faixas">
           <div>
             <p class="sub">Do BTS</p>
-            <p class="obs">Com o vídeo oficial da coreografia ao lado. Na primeira vez, toque 8 vezes junto com a batida para sincronizar.</p>
+            <p class="obs">Com o vídeo oficial da coreografia ao lado. Na primeira vez, toque 4 vezes junto com a batida. Se as setas fugirem do ritmo, use "Setas mais cedo" e "mais tarde".</p>
             <div class="faixas" id="faixas-bts" role="group" aria-label="Escolher música do BTS"></div>
           </div>
           <div>
@@ -1176,7 +1179,7 @@
       <div class="pad" id="pad" aria-label="Setas"></div>
       <div class="rodape-jogo">
         <span>No computador: setas do teclado ou W A S D. P pausa.</span>
-        <span class="rodape-botoes"><button class="som" id="pausa" type="button" disabled>Pausar</button><button class="som" id="som" type="button" aria-pressed="true">Som: ligado</button></span>
+        <span class="rodape-botoes"><button class="som ajuste" id="aj-menos" type="button" hidden>Setas mais cedo</button><button class="som ajuste" id="aj-mais" type="button" hidden>Setas mais tarde</button><button class="som" id="pausa" type="button" disabled>Pausar</button><button class="som" id="som" type="button" aria-pressed="true">Som: ligado</button></span>
       </div>
     </div>
   </section>
@@ -1728,7 +1731,10 @@ DIRS.forEach((d,i)=>{const b=document.createElement("button");b.type="button";b.
 let modo="inicio",G=null,sched=null;
 const JANELA=[[.05,"PERFEITO",300,"#ffd34a"],[.095,"ÓTIMO",200,"#9bff8a"],[.14,"BOM",100,"#6fc3ff"]];
 function tempo(){return G.bts?ytTempo():ac.currentTime-G.t0-(ac.outputLatency||ac.baseLatency||0)}
-function novoG(m,extra){return {m,pts:0,combo:0,max:0,cont:[0,0,0,0],pose:"idle",poseAte:0,juiz:null,flash:[0,0,0,0],anel:[0,0,0,0],erroFx:[0,0,0,0],part:[],ultimo:0,fever:false,pausado:false,aj:0,fase:0,...extra}}
+const esp=n=>n.t+G.aj+(G.bts?(n.t-G.ini)*G.s:0);
+const jan=()=>G.bts?.2:.14;
+const JANELA_BTS=[.07,.13,.2];
+function novoG(m,extra){return {s:0,hits:[],m,pts:0,combo:0,max:0,cont:[0,0,0,0],pose:"idle",poseAte:0,juiz:null,flash:[0,0,0,0],anel:[0,0,0,0],erroFx:[0,0,0,0],part:[],ultimo:0,fever:false,pausado:false,aj:0,fase:0,...extra}}
 function comecar(recal){
   const m=musicaAtual();
   pInicio.hidden=true;pFim.hidden=true;travaEscolhas(true);clearInterval(sched);setTimeout(marcaPausa);
@@ -1754,22 +1760,24 @@ function iniciaCoreo(cal){
   const m=G.m,b=60/m.bpm;
   const ini=cal.fase+Math.ceil((cal.ultimo+2*b-cal.fase)/b)*b;
   let fim=cal.inicio+m.dur-5;const d=ytPronto&&yt.getDuration();if(d)fim=Math.min(fim,d-3);
-  G.fase=cal.fase;G.ini=ini;G.fim=fim;G.notas=coreografia(m,ini,fim);modo="jogando";
+  fim=Math.min(fim,ini+90);
+  G.fase=cal.fase;G.ini=ini;G.fim=fim;G.aj=cal.aj||0;G.notas=coreografia(m,ini,fim);modo="jogando";
 }
 function calibra(t){
   const b=60/G.m.bpm;G.taps.push(t);G.msg="";
   const n=G.taps.length;
   if(n>=2){const iv=G.taps[n-1]-G.taps[n-2];if(iv<b*.6||iv>b*2.4){G.taps=[t];G.msg="Tenta seguir a batida da música";return}}
-  if(n<8)return;
+  if(n<4)return;
   let sx=0,sy=0;G.taps.forEach(x=>{const a=2*Math.PI*(((x%b)+b)%b)/b;sx+=Math.cos(a);sy+=Math.sin(a)});
   const fase=((Math.atan2(sy,sx)/(2*Math.PI))*b+b)%b;
   const cal={fase,inicio:G.taps[0]-b,ultimo:t};
   localStorage[calKey(G.m)]=JSON.stringify(cal);
-  iniciaCoreo(cal);G.juiz={txt:"SINCRONIZADO!",cor:"#9bff8a",ate:performance.now()+900};
+  iniciaCoreo(cal);marcaPausa();G.juiz={txt:"SINCRONIZADO!",cor:"#9bff8a",ate:performance.now()+900};
 }
 function terminar(){
   modo="fim";clearInterval(sched);travaEscolhas(false);setTimeout(marcaPausa);
   if(G.bts&&ytPronto)yt.pauseVideo();
+  if(G.bts){try{const c=JSON.parse(localStorage[calKey(G.m)]);c.aj=G.aj+G.s*(G.fim-G.ini)/2;localStorage[calKey(G.m)]=JSON.stringify(c)}catch(e){}}
   const tot=Math.max(1,G.notas.length),acc=(G.cont[0]+G.cont[1]*.7+G.cont[2]*.4)/tot;
   const nota=acc>=.95?"S":acc>=.85?"A":acc>=.7?"B":acc>=.5?"C":"D";
   const ant=JSON.parse(localStorage[recKey()]||"null"),novo=!ant||G.pts>ant.pts;
@@ -1794,7 +1802,17 @@ function julga(n,i,erro){
   G.pts+=Math.round(pts*(1+Math.min(1,Math.floor(G.combo/10)*.1))*(G.fever?2:1));
   G.juiz={txt,cor,ate:performance.now()+450};
   estoura(n.d,i);
-  if(G.bts)G.aj=Math.max(-2,Math.min(2,G.aj+erro*.12)); // acompanha pequenas diferenças de tempo do vídeo
+  if(G.bts)sincroniza(n,erro,.35);
+}
+function sincroniza(n,erro,peso){
+  const d0=erro*peso;G.aj=Math.max(-4,Math.min(4,G.aj+d0));
+  G.hits.push({x:n.t-G.ini,e:erro});if(G.hits.length>16)G.hits.shift();
+  G.hits.forEach(h=>h.e-=d0);
+  const H=G.hits;if(H.length<8)return;
+  const mx=H.reduce((a,h)=>a+h.x,0)/H.length,me=H.reduce((a,h)=>a+h.e,0)/H.length;
+  let sxx=0,sxe=0;H.forEach(h=>{sxx+=(h.x-mx)**2;sxe+=(h.x-mx)*(h.e-me)});
+  if(sxx/H.length<16)return;
+  const b=sxe/sxx*.5;G.s=Math.max(-.05,Math.min(.05,G.s+b));H.forEach(h=>h.e-=b*h.x);
 }
 function erra(d){G.cont[3]++;G.combo=0;G.fever=false;G.juiz={txt:"ERROU",cor:"#ff5a4e",ate:performance.now()+450};G.pose="miss";G.poseAte=performance.now()+300;if(d!=null)G.erroFx[d]=performance.now()+220}
 function estoura(d,i){const x=LANE(d),y=REC,ag=performance.now(),qt=i===0?14:i===1?10:7;
@@ -1807,8 +1825,11 @@ function aperta(d){
   if(modo!=="jogando")return;
   const t=tempo();G.pose=DIRS[d];G.poseAte=performance.now()+260;G.flash[d]=performance.now()+120;
   let melhor=null;
-  for(const n of G.notas){if(n.j!==null||n.d!==d)continue;const e=Math.abs(n.t+G.aj-t);if(e<=.14&&(!melhor||e<Math.abs(melhor.t+G.aj-t)))melhor=n;if(n.t+G.aj>t+.2)break}
-  if(melhor){const e=t-(melhor.t+G.aj),a=Math.abs(e);julga(melhor,a<=JANELA[0][0]?0:a<=JANELA[1][0]?1:2,e)}
+  for(const n of G.notas){if(n.j!==null||n.d!==d)continue;const e=Math.abs(esp(n)-t);if(e<=jan()&&(!melhor||e<Math.abs(esp(melhor)-t)))melhor=n;if(esp(n)>t+.3)break}
+  if(melhor){const e=t-esp(melhor),a=Math.abs(e),J=G.bts?JANELA_BTS:[JANELA[0][0],JANELA[1][0]];julga(melhor,a<=J[0]?0:a<=J[1]?1:2,e)}
+  else if(G.bts){ // toque fora: se havia uma seta perto (de qualquer direção), puxa as setas na direção do toque
+    let perto=null;for(const n of G.notas){if(n.j!==null)continue;const e=t-esp(n);if(Math.abs(e)<=.45&&(!perto||Math.abs(e)<Math.abs(t-esp(perto))))perto=n;if(esp(n)>t+.5)break}
+    if(perto)sincroniza(perto,t-esp(perto),.2)}
 }
 const TECLA={ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3,a:0,s:1,w:2,d:3,A:0,S:1,W:2,D:3};
 addEventListener("keydown",e=>{if((modo!=="jogando"&&modo!=="calibrando")||!(e.key in TECLA))return;e.preventDefault();if(!e.repeat)aperta(TECLA[e.key])});
@@ -1818,10 +1839,13 @@ $("btn-trocar").onclick=()=>{modo="inicio";pFim.hidden=true;pInicio.hidden=false
 tela.tabIndex=0;
 const bPausa=$("pausa");
 const emJogo=()=>G&&(modo==="jogando"||modo==="calibrando");
-function marcaPausa(){bPausa.disabled=!emJogo();bPausa.textContent=G&&G.pausado&&emJogo()?"Continuar":"Pausar"}
+function marcaPausa(){const aj=!(G&&G.bts&&modo==="jogando");$("aj-menos").hidden=aj;$("aj-mais").hidden=aj;bPausa.disabled=!emJogo();bPausa.textContent=G&&G.pausado&&emJogo()?"Continuar":"Pausar"}
 function pausar(){if(!emJogo()||G.pausado)return;G.pausado=true;if(ac)ac.suspend();if(G.bts&&ytPronto)yt.pauseVideo();marcaPausa()}
 function continuar(){if(!emJogo()||!G.pausado)return;G.pausado=false;if(G.bts){if(ytPronto)yt.playVideo()}else if(ac)ac.resume();marcaPausa();tela.focus({preventScroll:true})}
 bPausa.onclick=()=>G&&G.pausado?continuar():pausar();
+const ajusta=v=>{if(!G||!G.bts||modo!=="jogando")return;G.aj+=v;G.hits.forEach(h=>h.e-=v);G.juiz={txt:v<0?"SETAS MAIS CEDO":"SETAS MAIS TARDE",cor:"#ffd34a",ate:performance.now()+600};tela.focus({preventScroll:true})};
+$("aj-menos").onclick=()=>ajusta(-.06);$("aj-mais").onclick=()=>ajusta(.06);
+addEventListener("keydown",e=>{if(!G||!G.bts||modo!=="jogando")return;if(e.key==="["||e.key==="-")ajusta(-.06);else if(e.key==="]"||e.key==="=")ajusta(.06)});
 tela.addEventListener("pointerdown",()=>{if(G&&G.pausado)continuar()});
 addEventListener("keydown",e=>{if(!emJogo())return;if(e.key==="p"||e.key==="P"||(e.key==="Escape"&&!G.pausado)){e.preventDefault();G.pausado?continuar():pausar()}});
 window.btsPausa=pausar;
@@ -1876,7 +1900,7 @@ function pista(t,agora){
     if(G.anel[d]>agora){const p=1-(G.anel[d]-agora)/200,r=7+p*7;ctx.strokeStyle=COR_SETA[d];ctx.globalAlpha=1-p;ctx.lineWidth=1;ctx.strokeRect(Math.round(x-r)+.5,Math.round(REC-r)+.5,Math.round(r*2),Math.round(r*2));ctx.globalAlpha=1}
   }
   for(const n of G.notas){
-    if(n.j!==null)continue;const y=REC+(n.t+G.aj-t)*vel;if(y>H+10)break;if(y<-10)continue;
+    if(n.j!==null)continue;const y=REC+(esp(n)-t)*vel;if(y>H+10)break;if(y<-10)continue;
     ctx.drawImage(SPR_SETA[n.d],LANE(n.d)-7,Math.round(y-7));
   }
   // barra de progresso da música
@@ -1896,13 +1920,13 @@ function desenha(agora){
     boneco(ctx,membro,128,140,G.poseAte>agora?G.pose:"idle");
     R(0,4,W,24,"rgba(10,4,26,.88)");
     texto(G.pausado?"Pausado":ref.play?"Toque qualquer seta junto com a batida":"Esperando o vídeo começar…",128,20,10,"#ffffff");
-    for(let k=0;k<8;k++)R(96+k*8,36,6,6,k<n?"#ffd34a":"#4a3590");
+    for(let k=0;k<4;k++)R(112+k*8,36,6,6,k<n?"#ffd34a":"#4a3590");
     if(G.msg)texto(G.msg,128,56,9,"#ff8fc4");
     return;
   }
   if(modo==="jogando"||modo==="fim"){
     const t=modo==="jogando"?tempo():G.fim;
-    if(modo==="jogando"&&!G.pausado){for(const n of G.notas){if(n.j===null&&t-(n.t+G.aj)>.14){n.j=3;erra(n.d)}if(n.t+G.aj>t)break}
+    if(modo==="jogando"&&!G.pausado){for(const n of G.notas){if(n.j===null&&t-esp(n)>jan()){n.j=3;erra(n.d)}if(esp(n)>t)break}
       if(t>G.fim+(G.bts?1.5:.6))terminar()}
     const b=60/G.m.bpm,bat=(((t-G.fase)/b)%1+1)%1,CX=PALCO[0][0];
     cenario(bat,G.fever,agora,CX,true);
