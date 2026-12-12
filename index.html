@@ -1678,9 +1678,11 @@ function aquece(){
   if(!ytPronto||sel.tipo!=="bts"||modo!=="inicio")return;
   aquecendo=true;clearInterval(aqTimer);yt.mute();yt.playVideo();
   aqTimer=setInterval(()=>{if(!aquecendo){clearInterval(aqTimer);return}
-    if(yt.getPlayerState()===1&&yt.getCurrentTime()>.4){clearInterval(aqTimer);aquecendo=false;yt.pauseVideo();yt.seekTo(0,true);somYT()}},300);
+    if(yt.getPlayerState()===1&&durYT()>=90&&yt.getCurrentTime()>.4){clearInterval(aqTimer);aquecendo=false;yt.pauseVideo();yt.seekTo(0,true);somYT()}},300);
 }
-const emAnuncio=()=>ytPronto&&ref.play&&yt.getCurrentTime()<.05;
+// anúncio: o player mostra a duração do anúncio (curta) em vez da do vídeo, ou o tempo não anda
+const durYT=()=>{try{return yt.getDuration()||0}catch(e){return 0}};
+const emAnuncio=()=>ytPronto&&((yt.getPlayerState()===1||yt.getPlayerState()===3)&&durYT()<90||ref.play&&yt.getCurrentTime()<.05);
 const ref={yt:0,pf:0,play:false};
 function carregaAPI(){
   if(window.YT&&YT.Player)return Promise.resolve();
@@ -1715,7 +1717,7 @@ function estadoYT(e){
   else if(e.data===0){ref.play=false;if(modo==="jogando"&&G&&G.bts)terminar();else if(modo==="calibrando"){modo="inicio";travaEscolhas(false);pInicio.hidden=false;textoInicio()}}
 }
 function ytTempo(){
-  if(!ytPronto)return 0;
+  if(!ytPronto||emAnuncio())return 0;
   const agora=performance.now(),real=yt.getCurrentTime();
   let est=ref.play?ref.yt+(agora-ref.pf)/1000:real;
   if(!ref.play||Math.abs(real-est)>.15){ref.yt=real;ref.pf=agora;est=real}
@@ -1953,7 +1955,7 @@ function desenha(agora){
     texto(G.fever?"OT7 ×2":"OT7",62,22,7,G.fever?"#ffd34a":"#d6b8ff","left");
     if(G.combo>=5){texto(String(G.combo),6,38,G.combo>=20?13:11,G.fever?"#ffd34a":"#ffffff","left");texto("combo",6,46,7,"#ffd6ee","left")}
     if(G.juiz&&G.juiz.ate>agora){const idade=450-(G.juiz.ate-agora);texto(G.juiz.txt,CX+8,44-(idade<90?2:0),idade<90?15:12,G.juiz.cor)}
-    if(G.bts&&t<G.ini&&!G.pausado)texto(emAnuncio()?"Esperando o anúncio do YouTube…":"Prepare-se…",CX,40,9,"#ffffff");
+    if(G.bts&&t<G.ini&&!G.pausado){if(emAnuncio()){texto("Anúncio do YouTube…",CX,40,9,"#ffffff");texto("se aparecer \"Pular\", toque nele",CX,52,7,"#ffd6ea")}else texto("Prepare-se…",CX,40,9,"#ffffff")}
     if(G.pausado&&modo==="jogando"){ctx.fillStyle="rgba(10,4,26,.7)";ctx.fillRect(0,0,W,H);texto("PAUSADO",128,66,16,"#ffffff");texto("Toque na tela, numa seta ou aperte P para continuar",128,84,7,"#d6b8ff")}
   }else{
     const bat=(agora/500)%1,seq=["idle","left","idle","right","up","up","down","idle"],pose=seq[(agora/500|0)%8];
