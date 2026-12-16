@@ -1131,12 +1131,11 @@
 </head>
 <body><script>if(location.protocol==="file:")document.documentElement.classList.add("arquivo")</script>
 <script>
-/* abertura: a tela preta entra antes de o fichário aparecer. Passa uma vez por dia.
+/* abertura: a tela preta entra antes de o fichário aparecer. Passa toda vez que a página abre.
    Para ver de novo, abra a página com #abertura no fim do endereço. */
 (()=>{
-  const d=new Date(),pede=location.hash==="#abertura";let vista=false;
-  try{vista=localStorage.btsAbertura===d.toDateString()}catch(e){}
-  if(location.hash==="#festa"||(d.getDate()===5&&d.getMonth()===0)||(vista&&!pede)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const d=new Date();
+  if(location.hash==="#festa"||(d.getDate()===5&&d.getMonth()===0)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   document.body.insertAdjacentHTML("afterbegin",'<div class="abertura" id="abertura" role="dialog" aria-modal="true" aria-label="Abertura"></div>');
   // se algo falhar no resto da página, a tela preta sai sozinha
   setTimeout(()=>{const a=document.getElementById("abertura");if(a&&!a.dataset.on)a.remove()},6000);
@@ -2844,7 +2843,6 @@ function abertura(depois){
   const timers=[],em=(ms,f)=>timers.push(setTimeout(f,ms));let paras=[],fim=false;
   const sai=()=>{
     if(fim)return;fim=true;timers.forEach(clearTimeout);removeEventListener("keydown",tecla);
-    try{localStorage.btsAbertura=new Date().toDateString()}catch(e){}
     fundo.forEach(x=>x.inert=false);document.documentElement.style.overflow="";
     depois();el.classList.add("saindo");setTimeout(()=>{paras.forEach(p=>p());el.remove()},950)};
   const tecla=e=>{if(e.key==="Escape")sai()};
