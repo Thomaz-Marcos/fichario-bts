@@ -1253,6 +1253,64 @@
   .cadente{position:fixed;top:var(--y);left:var(--x);z-index:-1;width:120px;height:2px;border-radius:2px;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(-24deg)}
   @media (prefers-reduced-motion:no-preference){.cadente{animation:cadente 9s linear infinite;animation-delay:var(--d)}}
   @keyframes cadente{0%,88%{opacity:0;translate:0 0}90%{opacity:1}100%{opacity:0;translate:-340px 150px}}
+  /* que clipe é esse? */
+  #clipe-box{background:#fff;border-radius:16px;padding:22px 24px;border:1.5px solid var(--folha-2)}
+  .cq{display:grid;gap:14px}
+  .cq-top{display:flex;justify-content:space-between}
+  .cq-tela{position:relative;aspect-ratio:16/9;max-width:560px;width:100%;justify-self:center;overflow:hidden;border-radius:12px;background:var(--capa);box-shadow:0 0 0 3px var(--folha-2)}
+  .cq-tela img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .cq-tela.acertou{box-shadow:0 0 0 3px #16a37f}
+  .cq-tela.revelado{box-shadow:0 0 0 3px var(--rosa)}
+  .cq-vale{position:absolute;top:10px;right:10px;background:#ffd34a;color:var(--tinta);font-family:"Pixelify Sans",var(--texto);padding:3px 10px;border-radius:6px;box-shadow:0 3px 8px -2px rgba(0,0,0,.4)}
+  .teste-ops.cq-ops{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cq-ops button{padding:12px 14px}
+  .cq-ops button:disabled{cursor:default;transform:none}
+  .cq-ops button.errou{opacity:.45;text-decoration:line-through}
+  .cq-ops button.certo{border-color:#16a37f;background:#dff6ee;opacity:1}
+  .cq-pe{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px}
+  .cq-pe p{margin:0;font-size:1.1rem}
+  .cq-pe small{color:var(--tinta-suave)}
+  .cq-fim h4{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 6px;color:var(--rosa)}
+  .cq-fim>p{margin:0 0 14px}
+  .cq-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+  .cq-lista button{width:100%;display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--tinta);cursor:pointer;padding:6px;border-radius:10px;border:1.5px solid var(--folha-2);background:var(--folha)}
+  .cq-lista button:hover{border-color:var(--rosa)}
+  .cq-lista img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+  .cq-lista span{display:grid}
+  .cq-lista small{color:var(--tinta-suave)}
+  @media (max-width:760px){#clipe-box{padding:16px}.teste-ops.cq-ops{grid-template-columns:1fr 1fr}}
+  /* ARIRANG: a era de agora */
+  .ari{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px 22px;margin:0 0 22px;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,#2e1259,#4a1f86 60%,#7b3fd1);color:#f3ecff}
+  .ari-tag{display:inline-block;font-family:"Pixelify Sans",var(--texto);font-size:.9rem;background:#ffd34a;color:var(--tinta);padding:2px 9px;border-radius:6px;transform:rotate(-2deg)}
+  .ari h3{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6vw,3.2rem);margin:6px 0 4px;line-height:1;letter-spacing:.02em}
+  .ari-capa p{margin:0 0 14px;line-height:1.5;color:#dccdf3}
+  .ari-ver{display:flex;gap:10px;flex-wrap:wrap}
+  .ari-linha{list-style:none;margin:0;padding:0 0 0 18px;display:grid;gap:10px;border-left:2px dashed rgba(201,178,242,.5)}
+  .ari-linha li{position:relative;display:grid;gap:1px}
+  .ari-linha li::before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--lilas);box-shadow:0 0 0 3px #3d1a72}
+  .ari-linha li.br::before{background:#ffd34a}
+  .ari-linha b{font-family:"Pixelify Sans",var(--texto);font-weight:400;color:#fff}
+  .ari-linha li.br b{color:#ffd34a}
+  .ari-linha span{color:#dccdf3;line-height:1.45}
+  .ari-voce{grid-column:1 / -1;padding-top:16px;border-top:1.5px solid rgba(201,178,242,.3)}
+  .ari-q{font-family:var(--display);font-size:1.3rem;margin:0 0 10px}
+  .ari-ops{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .ari-tk{display:grid;grid-template-columns:1fr auto;max-width:520px;border-radius:12px;overflow:hidden;background:#fff;color:var(--tinta);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transform:rotate(-1.2deg)}
+  .tk-main{padding:14px 18px;display:grid;gap:2px}
+  .tk-main small{font-family:"Pixelify Sans",var(--texto);color:var(--tinta-suave);letter-spacing:.08em}
+  .tk-main>b{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;color:#5b3a9e}
+  .tk-tit{font-family:"Pixelify Sans",var(--texto);color:var(--rosa);font-size:1.1rem}
+  .tk-main dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:.95rem}
+  .tk-main dt{color:var(--tinta-suave)}
+  .tk-main dd{margin:0}
+  .tk-canhoto{display:grid;place-items:center;gap:8px;padding:12px 14px;background:var(--folha);border-left:2px dashed var(--folha-2);font-family:var(--display);color:#5b3a9e}
+  .tk-cabs{display:grid;grid-template-columns:repeat(2,22px);gap:4px}
+  .tk-cabs img{width:22px;image-rendering:pixelated}
+  .tk-cabs img:last-child{grid-column:1 / -1;justify-self:center}
+  .ari-txt{margin:14px 0 4px;max-width:52ch;line-height:1.5}
+  .ari-nota{margin:0;color:#c9b2f2;font-size:.9rem}
+  .ari .link{font:inherit;color:#fff;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+  @media (max-width:760px){.ari{grid-template-columns:1fr;padding:18px 16px}.ari-tk{transform:none}}
 </style>
 </head>
 <body><script>if(location.protocol==="file:")document.documentElement.classList.add("arquivo");
@@ -1372,11 +1430,16 @@ addEventListener("hashchange",()=>{if(location.hash==="#abertura")location.reloa
       <h3>Qual membro combina com você?</h3>
       <div id="teste-box" aria-live="polite"></div>
     </div>
+    <div class="teste">
+      <h3>Que clipe é esse?</h3>
+      <div id="clipe-box" aria-live="polite"></div>
+    </div>
   </section>
 
   <section class="folha" id="musicas" aria-labelledby="t-disco">
     <h2 id="t-disco">Músicas</h2>
     <p class="dica">Os clipes oficiais, da estreia até hoje, mais os solos e as coreografias. Toque num clipe para assistir.</p>
+    <div class="ari" id="arirang"></div>
     <div class="player" id="player" hidden>
       <div class="player-tela" id="player-tela"></div>
       <div class="player-info"><div><b id="player-nome"></b><small id="player-sub"></small></div>
@@ -1606,7 +1669,131 @@ eras.addEventListener("click",e=>{
 });
 document.getElementById("player-fechar").onclick=()=>{const p=document.getElementById("player");p.hidden=true;document.getElementById("player-tela").innerHTML=""};
 window.btsMusicaPausa=()=>document.getElementById("player-fechar").click();
+// abre um clipe no player da aba Músicas (usado pelo jogo de clipes e pelo bloco ARIRANG)
+window.btsVerClipe=id=>{
+  btsAbreAba("musicas");busca.value="";cat="Tudo";render();
+  const a=eras.querySelector(`.clipe[data-id="${id}"]`);
+  if(a)a.click();
+};
 busca.addEventListener("input",render);render();
+})();
+
+// ---------- Que clipe é esse? Um quadro do clipe bem de perto; cada erro afasta a imagem ----------
+(()=>{
+const box=document.getElementById("clipe-box");if(!box)return;
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const emb=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const POOL=[...discos.flatMap(d=>d.m.map(([n,id])=>({n,id,sub:`${d.t!==n?d.t+" · ":""}${d.a}`}))),
+  ...membros.map(m=>({n:m.solo[0],id:m.solo[1],sub:`Solo de ${m.n}`}))];
+const ZOOM=[3.4,2.1,1.4],RODADAS=5,MAX=RODADAS*3;
+let J=null;
+function inicio(){
+  const rec=+(localStorage.btsClipeRec||0);
+  box.innerHTML=`<div class="teste-ini"><p>Um pedacinho de um clipe, bem de perto. Acertou de primeira, 3 pontos; a cada erro a imagem se afasta e vale menos.${rec?` Seu recorde: <b>${rec} de ${MAX}</b>.`:""}</p><button class="btn" type="button" id="cq-ir">${rec?"Jogar de novo":"Jogar"}</button></div>`;
+  box.querySelector("#cq-ir").onclick=novo;
+}
+function novo(){J={i:0,pts:0,fila:emb(POOL).slice(0,RODADAS),res:[]};rodada()}
+function rodada(){
+  const c=J.fila[J.i],quadros=emb([1,2,3]);J.etapa=0;J.acabou=false;
+  const ops=emb([c,...emb(POOL.filter(x=>x.id!==c.id&&x.n!==c.n)).slice(0,5)]);
+  box.innerHTML=`<div class="cq">
+    <div class="cq-top"><span class="teste-n">${J.i+1} de ${RODADAS}</span><span class="teste-n cq-pts">${J.pts} ${J.pts===1?"ponto":"pontos"}</span></div>
+    <div class="cq-tela"><img alt="Um quadro bem ampliado de um clipe do BTS" style="--z:${ZOOM[0]};--ox:${30+Math.random()*40|0}%;--oy:${32+Math.random()*36|0}%"><span class="cq-vale">vale 3</span></div>
+    <div class="teste-ops cq-ops">${ops.map(o=>`<button type="button" data-id="${o.id}">${esc(o.n)}</button>`).join("")}</div>
+    <div class="cq-pe"><button class="btn sec mini" type="button" id="cq-afasta">Afastar a imagem</button></div></div>`;
+  const img=box.querySelector(".cq-tela img");let q=0;
+  // quadro em 640px; se não carregar, o mesmo em 480px, depois outro quadro, por último a capa do vídeo
+  const fontes=[...quadros.flatMap(k=>[`sd${k}`,`hq${k}`]),"hqdefault"].map(f=>`https://i.ytimg.com/vi/${c.id}/${f}.jpg`);
+  img.onerror=()=>{q++;if(q<fontes.length)img.src=fontes[q];else img.onerror=null};
+  img.src=fontes[0];
+  box.querySelectorAll(".cq-ops button").forEach(b=>b.onclick=()=>chuta(b));
+  box.querySelector("#cq-afasta").onclick=()=>erra(null);
+  box.querySelector(".cq-ops button").focus({preventScroll:true});
+}
+function chuta(b){
+  if(J.acabou)return;
+  if(b.dataset.id===J.fila[J.i].id){const p=3-J.etapa;J.pts+=p;b.classList.add("certo");revela(p)}
+  else erra(b);
+}
+function erra(b){
+  if(b){b.classList.add("errou");b.disabled=true}
+  J.etapa++;
+  if(J.etapa>=ZOOM.length)return revela(0);
+  box.querySelector(".cq-tela img").style.setProperty("--z",ZOOM[J.etapa]);
+  box.querySelector(".cq-vale").textContent=`vale ${3-J.etapa}`;
+}
+function revela(p){
+  J.acabou=true;const c=J.fila[J.i];J.res.push({...c,p});
+  box.querySelector(".cq-tela img").style.setProperty("--z",1);
+  box.querySelector(".cq-vale").textContent=p?`+${p}`:"era esse";
+  box.querySelector(".cq-pts").textContent=`${J.pts} ${J.pts===1?"ponto":"pontos"}`;
+  box.querySelector(".cq-tela").classList.add(p?"acertou":"revelado");
+  box.querySelectorAll(".cq-ops button").forEach(b=>{b.disabled=true;if(b.dataset.id===c.id)b.classList.add("certo")});
+  const ult=J.i===RODADAS-1;
+  box.querySelector(".cq-pe").innerHTML=`<p><b>${esc(c.n)}</b> <small>${esc(c.sub)}</small></p><button class="btn" type="button" id="cq-seg">${ult?"Ver resultado":"Próximo clipe"}</button>`;
+  const seg=box.querySelector("#cq-seg");seg.focus({preventScroll:true});
+  seg.onclick=()=>{J.i++;ult?fim():rodada()};
+}
+function fim(){
+  const rec=+(localStorage.btsClipeRec||0),novoRec=J.pts>rec;
+  if(novoRec){localStorage.btsClipeRec=String(J.pts);dispatchEvent(new Event("btsConquista"))}
+  const frase=J.pts>=13?"Olho de ARMY! Você reconhece os clipes por um detalhe.":J.pts>=8?"Mandou bem, Daphine! Mais uma rodada e você gabarita.":"Os clipes ficam na aba Músicas: uma maratona e você volta afiada.";
+  box.innerHTML=`<div class="cq-fim"><p class="teste-n">Resultado${novoRec&&rec?" · recorde novo!":""}</p><h4>${J.pts} de ${MAX}</h4><p>${frase}</p>
+    <ul class="cq-lista">${J.res.map(r=>`<li><button type="button" data-ver="${r.id}"><img src="https://i.ytimg.com/vi/${r.id}/mqdefault.jpg" alt="" loading="lazy"><span><b>${esc(r.n)}</b><small>${r.p?`+${r.p} ${r.p===1?"ponto":"pontos"}`:"não foi dessa vez"} · assistir</small></span></button></li>`).join("")}</ul>
+    <div class="botoes-teste"><button class="btn" type="button" id="cq-denovo">Jogar de novo</button></div></div>`;
+  box.querySelector("#cq-denovo").onclick=novo;
+  box.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>window.btsVerClipe&&btsVerClipe(b.dataset.ver));
+}
+inicio();
+})();
+
+// ---------- ARIRANG: a era de agora, e como a Daphine viveu a turnê ----------
+(()=>{
+const el=document.getElementById("arirang");if(!el)return;
+const NOITES={"28":"quarta, 28/10/2026","30":"sexta, 30/10/2026","31":"sábado, 31/10/2026"};
+const ler=()=>{try{return JSON.parse(localStorage.btsArirang||"null")}catch(e){return null}};
+const salva=v=>{if(v)localStorage.btsArirang=JSON.stringify(v);else localStorage.removeItem("btsArirang");dispatchEvent(new Event("btsConquista"));render()};
+const cabs=membros.map(m=>`<img src="${CABECAS[m.n]}" alt="">`).join("");
+function lembranca(v){
+  const T={
+    fui:{tit:"Eu estava lá",l1:["Noite",NOITES[v.dia]||""],l2:["Onde","Estádio do MorumBIS · São Paulo"],txt:"Você cantou junto com mais umas 85 mil pessoas. Essa noite é sua para sempre."},
+    cinema:{tit:"Ao vivo no cinema",l1:["Sessão",NOITES["30"]],l2:["Direto de","MorumBIS · São Paulo"],txt:"Tela grande, som alto e o MorumBIS inteiro na sua frente. Também conta, e muito."},
+    casa:{tit:"ARMY de casa",l1:["Quando","28, 30 e 31/10/2026"],l2:["De onde","Do seu cantinho, com o coração no MorumBIS"],txt:"Nem todo show se vê da pista. Na próxima turnê, quem sabe?"}
+  }[v.modo];
+  return `<div class="ari-tk"><div class="tk-main"><small>BTS WORLD TOUR</small><b>ARIRANG</b><span class="tk-tit">${T.tit}</span>
+      <dl><dt>${T.l1[0]}</dt><dd>${T.l1[1]}</dd><dt>${T.l2[0]}</dt><dd>${T.l2[1]}</dd><dt>ARMY</dt><dd>Daphine</dd></dl></div>
+    <div class="tk-canhoto" aria-hidden="true"><span>보라해</span><div class="tk-cabs">${cabs}</div></div></div>
+    <p class="ari-txt">${T.txt}</p>
+    <p class="ari-nota">Lembrança do fichário, só pra você guardar. <button type="button" class="link" id="ari-muda">Mudar resposta</button></p>`;
+}
+function pergunta(){
+  return `<p class="ari-q">E você, Daphine, como viveu esses shows?</p>
+    <div class="ari-ops"><button class="btn" type="button" data-m="fui">Eu fui no MorumBIS!</button><button class="btn sec" type="button" data-m="cinema">Vi ao vivo no cinema</button><button class="btn sec" type="button" data-m="casa">Acompanhei de casa</button></div>`;
+}
+function qualNoite(){
+  return `<p class="ari-q">Que noite incrível! Em qual delas você foi?</p>
+    <div class="ari-ops">${Object.entries(NOITES).map(([d,t])=>`<button class="btn sec" type="button" data-dia="${d}">${t.replace("/2026","")}</button>`).join("")}<button class="btn sec mini" type="button" data-volta>Voltar</button></div>`;
+}
+function render(passo){
+  const v=ler();
+  el.innerHTML=`<div class="ari-capa"><span class="ari-tag">A era de agora</span><h3>ARIRANG</h3>
+      <p>O quinto álbum, com 14 faixas, e a volta dos sete juntos depois do serviço militar.</p>
+      <div class="ari-ver"><button class="btn mini" type="button" data-ver="b4iVv91Z6lY">Ver SWIM</button><button class="btn sec mini" type="button" data-ver="_gyultVTesk">Ver 2.0</button></div></div>
+    <ol class="ari-linha">
+      <li><b>20 de março de 2026</b><span>Sai o álbum ARIRANG.</span></li>
+      <li><b>Abril de 2026</b><span>A turnê mundial começa em Goyang, na Coreia do Sul.</span></li>
+      <li class="br"><b>28, 30 e 31 de outubro</b><span>Três shows no MorumBIS, em São Paulo, todos esgotados: 257 mil ingressos. O do dia 30 passou ao vivo nos cinemas.</span></li>
+      <li><b>Até março de 2027</b><span>A turnê segue pela Ásia e pela Oceania.</span></li>
+    </ol>
+    <div class="ari-voce" aria-live="polite">${passo==="noite"?qualNoite():v?lembranca(v):pergunta()}</div>`;
+  el.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>window.btsVerClipe&&btsVerClipe(b.dataset.ver));
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>b.dataset.m==="fui"?(render("noite"),foco()):(salva({modo:b.dataset.m}),foco()));
+  el.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{salva({modo:"fui",dia:b.dataset.dia});foco()});
+  const vol=el.querySelector("[data-volta]");if(vol)vol.onclick=()=>{render();foco()};
+  const mu=el.querySelector("#ari-muda");if(mu)mu.onclick=()=>{salva(null);foco()};
+}
+const foco=()=>{const b=el.querySelector(".ari-voce button");if(b)b.focus({preventScroll:true})};
+render();
 })();
 
 // =====================================================================
@@ -2409,6 +2596,7 @@ const ico={
  capelo:`<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>`,
  coracoes:`<path d="M9 18s-5-3-5-7a3 3 0 0 1 5-2 3 3 0 0 1 5 2c0 4-5 7-5 7z"/><path d="M15.5 6.5A3 3 0 0 1 20 9c0 3-3 5.5-4 6.2"/>`,
  claquete:`<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l2-5 16 0-2 5M8 4l-1.5 5M13 4l-1.5 5M18 4l-1.5 5"/>`,
+ ingresso:`<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/>`,
  mic:`<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>`
 };
 const CORES_CONQ=["#d4276f","#7b3fe4","#1f8fd6","#e08a00","#16a37f","#c2346f","#5b3a9e","#d14f1f","#b8860b","#e0447f","#2a7fb8","#8a3fd1"];
@@ -2419,7 +2607,7 @@ function estado(){
   return {holo:Object.keys(holo).length,holoS:Object.values(holo).filter(v=>v==="S").length,vistos:vistos.length,
     ensaios:recs.length,musicas:musicas.size,temS:notas.includes("S"),
     quiz:+(localStorage.btsQuizRec||0),quizR:+(localStorage.btsQuizRecR||0),perfeito:localStorage.btsQuizPerfeito==="1",
-    bias:!!localStorage.btsBias,combina:!!localStorage.btsCombina,borahae:localStorage.btsBorahae==="1"};
+    bias:!!localStorage.btsBias,combina:!!localStorage.btsCombina,clipe:+(localStorage.btsClipeRec||0),arirang:!!localStorage.btsArirang,borahae:localStorage.btsBorahae==="1"};
 }
 const LISTA=[
  {id:"bias",ic:"coracao",t:"Meu bias",x:"Marque o coração de um membro no fichário.",ok:e=>e.bias},
@@ -2431,6 +2619,8 @@ const LISTA=[
  {id:"quiz",ic:"capelo",t:"Estudante ARMY",x:"Acerte 7 ou mais no Quiz.",ok:e=>Math.max(e.quiz,e.quizR)>=7},
  {id:"relampago",ic:"raio",t:"Relâmpago",x:"Acerte 8 ou mais no modo Relâmpago.",ok:e=>e.quizR>=8},
  {id:"ot7",ic:"coroa",t:"OT7 holográfico",x:"Gabarite o Quiz: 10 de 10.",ok:e=>e.perfeito},
+ {id:"olho",ic:"lupa",t:"Olho de ARMY",x:"Faça 12 pontos ou mais em “Que clipe é esse?”, na aba Quiz.",ok:e=>e.clipe>=12},
+ {id:"arirang",ic:"ingresso",t:"Lembrança ARIRANG",x:"Conte na aba Músicas como você viveu os shows da turnê ARIRANG.",ok:e=>e.arirang},
  {id:"combina",ic:"coracoes",t:"Alma gêmea",x:"Descubra qual membro combina com você.",ok:e=>e.combina},
  {id:"clipes10",ic:"play",t:"Maratona",x:"Assista 10 clipes na aba Músicas.",ok:e=>e.vistos>=10,p:e=>[Math.min(e.vistos,10),10]},
  {id:"clipes",ic:"claquete",t:"Todos os clipes",x:"Assista todos os clipes da aba Músicas.",ok:e=>e.vistos>=(window.btsTotalClipes||29),p:e=>[Math.min(e.vistos,window.btsTotalClipes||29),window.btsTotalClipes||29]},
