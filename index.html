@@ -1194,9 +1194,69 @@
   @media (max-height:620px) and (orientation:landscape){.ab-niver .ab-palco canvas{width:min(12vw,84px)}.ab-niver .ab-fala.grande b{font-size:3rem}}
   @media (max-height:480px) and (orientation:landscape){.ab-niver .guirlanda{display:none}.af-base{height:92px}.ab-niver.com-bolo .af-base .bolo{transform:scale(.46)}}
   @media (max-height:480px){.abertura{gap:10px}.ab-fala{min-height:4.4rem}.ab-palco canvas{width:min(12vw,80px)}}
+  /* ===== pedido de aniversário ===== */
+  .pedido .btn{margin:0}
+  .pedido-nao{min-height:44px;padding:8px 14px;font:inherit;color:var(--tinta-suave);background:none;border:0;border-radius:999px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .pedido-nao:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+  .pedido-botoes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+  .pedido-ok{font-weight:700;color:var(--rosa)!important}
+  .pedido-antigo{display:grid;gap:6px;justify-items:center;margin:4px 0 10px;padding:12px 16px;border-radius:14px;background:#fff6d8;border:2px solid #ffd34a;max-width:360px}
+  .pedido-antigo small{color:var(--tinta-suave)}
+  .pedido-antigo q{font-family:var(--display);font-size:1.15rem;line-height:1.25;color:var(--capa);overflow-wrap:anywhere}
+  .pedido-antigo .pedido-botoes button{min-height:40px;padding:6px 14px;font:inherit;font-weight:700;color:var(--capa);background:#fff;border:2px solid var(--lilas);border-radius:999px;cursor:pointer}
+  .pedido-antigo .pedido-botoes button:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+  /* ===== ARMY Bomb ===== */
+  .topo{position:relative}
+  .army{position:absolute;top:14px;right:16px;z-index:3;width:48px;height:56px;padding:4px;border:0;border-radius:14px;background:rgba(255,255,255,.08);cursor:pointer;transition:background .2s}
+  .army:hover{background:rgba(255,255,255,.16)}
+  .army:focus-visible{outline:3px solid var(--lilas);outline-offset:2px}
+  .army svg{display:block;width:100%;height:100%;overflow:visible}
+  .army .vidro{fill:rgba(255,255,255,.22);stroke:#e9dcff;stroke-width:1.4;transition:fill .25s,filter .25s}
+  .army[aria-pressed="true"] .vidro{fill:#c9a2ff;filter:drop-shadow(0 0 6px #b98cff) drop-shadow(0 0 14px #a259ff)}
+  .army-luz{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
+    background:radial-gradient(60% 50% at 50% 110%,rgba(162,89,255,.55),transparent 70%),conic-gradient(from 150deg at 15% -10%,transparent,rgba(185,140,255,.45) 12deg,transparent 26deg),conic-gradient(from 184deg at 85% -10%,transparent,rgba(185,140,255,.45) 12deg,transparent 26deg)}
+  body.army-on .army-luz{opacity:.85}
+  .army-luz::after{content:"";position:absolute;inset:0;mix-blend-mode:normal;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(130,60,240,.55));box-shadow:inset 0 0 120px rgba(162,89,255,.6)}
+  body.army-on main > .folha{box-shadow:0 0 0 4px rgba(185,140,255,.8),0 0 60px rgba(162,89,255,.7)}
+  @media (prefers-reduced-motion:no-preference){body.army-on .army-luz{animation:army-pulsa .9s ease-in-out infinite alternate}}
+  @keyframes army-pulsa{to{opacity:.4}}
+  .topo-niver .army{top:auto;bottom:14px}
+  /* ===== madrugada: céu de noite ===== */
+  .ceu-noite{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#e9dcff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 210px 180px,#fff,transparent),linear-gradient(#05020f,#140733 70%,#24105a);
+    background-size:240px 220px,240px 220px,240px 220px,240px 220px,auto}
+  body.noite{background-color:#0a0420;background-image:none}
+  .lua{position:fixed;top:28px;right:max(28px,calc(50% - 600px));width:64px;z-index:-1;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 0 18px rgba(255,240,200,.5))}
+  @media (max-width:760px){.lua{width:42px;top:16px;right:76px}}
+  /* ===== borahae ===== */
+  .borahae{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center;transition:opacity .6s}
+  .borahae.some{opacity:0}
+  .borahae canvas{position:absolute;inset:0;width:100%;height:100%}
+  .borahae-txt{position:relative;display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 26px;border-radius:22px;background:#2a1058;box-shadow:0 0 0 3px #b98cff,0 24px 60px rgba(10,2,30,.6);color:#fff;max-width:min(92vw,520px);animation:ab-pop .5s cubic-bezier(.16,1,.3,1)}
+  .borahae-txt b{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,10vw,4.6rem);line-height:1;color:#e2c8ff;text-shadow:0 4px 0 #7b3fd1}
+  .borahae-txt small{font-size:.95rem;color:#e9dcff}
+  /* ===== folha virando ao trocar de aba ===== */
+  @media (prefers-reduced-motion:no-preference){
+    main > .folha.virando{animation:vira-folha .5s cubic-bezier(.2,.8,.2,1);transform-origin:left center}
+    @keyframes vira-folha{from{transform:perspective(1600px) rotateY(-16deg) translateX(-14px);opacity:.25}}}
+  /* ===== camadas de efeitos: neve, fogos e brilho do dedo ===== */
+  .efeito{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #neve{z-index:44}#fogos{z-index:-1}#rastro{z-index:96}
+  /* pisca-pisca de Natal no topo */
+  .pisca{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none;overflow:hidden}
+  .pisca svg{display:block;width:100%;height:100%}
+  .pisca circle{animation:pisca-luz 1.4s steps(1) infinite;animation-delay:calc(var(--k)*-.35s)}
+  @keyframes pisca-luz{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.pisca circle{animation:none}}
+  .topo h1 .ano-novo{display:block;margin-top:10px;font-family:var(--display);font-size:clamp(1.3rem,3.4vw,1.9rem);letter-spacing:0;color:#ffd34a;text-shadow:0 3px 0 #b5487a}
+  /* estrelas cadentes na madrugada */
+  .cadente{position:fixed;top:var(--y);left:var(--x);z-index:-1;width:120px;height:2px;border-radius:2px;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(-24deg)}
+  @media (prefers-reduced-motion:no-preference){.cadente{animation:cadente 9s linear infinite;animation-delay:var(--d)}}
+  @keyframes cadente{0%,88%{opacity:0;translate:0 0}90%{opacity:1}100%{opacity:0;translate:-340px 150px}}
 </style>
 </head>
-<body><script>if(location.protocol==="file:")document.documentElement.classList.add("arquivo")</script>
+<body><script>if(location.protocol==="file:")document.documentElement.classList.add("arquivo");
+(()=>{const d=new Date(),m=d.getMonth(),dia=d.getDate();window.btsNatal=m===11&&dia<=26;window.btsReveillon=(m===11&&dia===31)||(m===0&&dia===1)})();</script>
 <script>
 /* abertura: a tela preta entra antes de o fichário aparecer. Passa toda vez que a página abre.
    Para ver de novo, abra a página com #abertura no fim do endereço. */
@@ -1609,7 +1669,12 @@ function boneco(c,nome,cx,pe,pose,pulo=0){
   if(cab.complete&&cab.naturalWidth){c.drawImage(cab,Math.round(cx-cab.naturalWidth/2),topo-cab.naturalHeight+5);
     if(window.btsNiver){const y0=topo-cab.naturalHeight+6,hc=["#ff6fae","#ffd34a","#6fc3ff"];
       for(let i=0;i<12;i++){const w=Math.max(1,Math.round(i*0.9)),y=y0-12+i;c.fillStyle=CONT;c.fillRect(cx-w/2-1|0,y,w+2,1);c.fillStyle=hc[(i/3|0)%3];c.fillRect(cx-w/2|0,y,w,1)}
-      c.fillStyle=CONT;c.fillRect(cx-2,y0-16,5,5);c.fillStyle="#fff";c.fillRect(cx-1,y0-15,3,3)}}
+      c.fillStyle=CONT;c.fillRect(cx-2,y0-16,5,5);c.fillStyle="#fff";c.fillRect(cx-1,y0-15,3,3)}
+    else if(window.btsNatal){const y0=topo-cab.naturalHeight+7,w=Math.min(18,cab.naturalWidth);
+      // gorro vermelho caindo pro lado, com pompom e barra branca
+      for(let i=0;i<9;i++){const ww=Math.max(2,Math.round(w-2-i*1.7)),x=Math.round(cx-w/2+1+i*.9),y=y0-2-i;c.fillStyle=CONT;c.fillRect(x-1,y,ww+2,1);c.fillStyle=i%4===1?"#c81d3a":"#e8304f";c.fillRect(x,y,ww,1)}
+      const px=Math.round(cx-w/2+1+8*.9)+2,py=y0-12;c.fillStyle=CONT;c.fillRect(px-1,py-1,5,5);c.fillStyle="#fff";c.fillRect(px,py,3,3);
+      c.fillStyle=CONT;c.fillRect(Math.round(cx-w/2)-1,y0-2,w+2,4);c.fillStyle="#fff";c.fillRect(Math.round(cx-w/2),y0-1,w,2)}}
 }
 
 // ---------- setas ----------
@@ -2354,7 +2419,7 @@ function estado(){
   return {holo:Object.keys(holo).length,holoS:Object.values(holo).filter(v=>v==="S").length,vistos:vistos.length,
     ensaios:recs.length,musicas:musicas.size,temS:notas.includes("S"),
     quiz:+(localStorage.btsQuizRec||0),quizR:+(localStorage.btsQuizRecR||0),perfeito:localStorage.btsQuizPerfeito==="1",
-    bias:!!localStorage.btsBias,combina:!!localStorage.btsCombina};
+    bias:!!localStorage.btsBias,combina:!!localStorage.btsCombina,borahae:localStorage.btsBorahae==="1"};
 }
 const LISTA=[
  {id:"bias",ic:"coracao",t:"Meu bias",x:"Marque o coração de um membro no fichário.",ok:e=>e.bias},
@@ -2368,7 +2433,8 @@ const LISTA=[
  {id:"ot7",ic:"coroa",t:"OT7 holográfico",x:"Gabarite o Quiz: 10 de 10.",ok:e=>e.perfeito},
  {id:"combina",ic:"coracoes",t:"Alma gêmea",x:"Descubra qual membro combina com você.",ok:e=>e.combina},
  {id:"clipes10",ic:"play",t:"Maratona",x:"Assista 10 clipes na aba Músicas.",ok:e=>e.vistos>=10,p:e=>[Math.min(e.vistos,10),10]},
- {id:"clipes",ic:"claquete",t:"Todos os clipes",x:"Assista todos os clipes da aba Músicas.",ok:e=>e.vistos>=(window.btsTotalClipes||29),p:e=>[Math.min(e.vistos,window.btsTotalClipes||29),window.btsTotalClipes||29]}
+ {id:"clipes",ic:"claquete",t:"Todos os clipes",x:"Assista todos os clipes da aba Músicas.",ok:e=>e.vistos>=(window.btsTotalClipes||29),p:e=>[Math.min(e.vistos,window.btsTotalClipes||29),window.btsTotalClipes||29]},
+ {id:"borahae",ic:"coracoes",t:"Palavra mágica",x:"Existe uma palavra que o V inventou. No computador, digite em qualquer lugar; no celular, toque 7 vezes no título lá em cima.",ok:e=>e.borahae}
 ];
 function conquistas(){
   const e=estado(),feitas=LISTA.filter(c=>c.ok(e)),todas=feitas.length===LISTA.length;
@@ -2435,6 +2501,14 @@ const PARABENS={
 };
 const NOMES=membros.map(m=>m.n);
 const hoje=new Date();
+// período do dia, pelo relógio do aparelho dela
+const periodo=()=>{const h=new Date().getHours();return h>=23||h<5?"madrugada":h<12?"manha":h<18?"tarde":"noite"};
+window.btsPeriodo=periodo;
+const SAUDA={
+ manha:[["Jin","Bom dia, Daphine! Já tomou café? Come direitinho, tá?"],["j-hope","Bom dia, Daphine! Hoje vai ser um dia bom, eu sinto."],["RM","Bom dia, Daphine. Vai no seu ritmo hoje."]],
+ noite:[["Jimin","Boa noite, Daphine! Como foi o seu dia?"],["V","Boa noite, Daphine. Descansa um pouquinho com a gente."]],
+ madrugada:[["SUGA","Daphine, já passou das 23h. Até eu já fui dormir. Vai descansar."],["Jimin","Dorme bem, Daphine. Amanhã a gente se vê."],["Jin","Daphine, tá tarde! Uma última dancinha e cama, hein?"]]
+};
 const diaDela=(hoje.getDate()===NIVER.dia&&hoje.getMonth()+1===NIVER.mes)||location.hash==="#festa";
 if(location.hash==="#festa")sessionStorage.removeItem("btsFichario");
 // no dia dela, depois de guardar o card, ela pode voltar ao fichário (e voltar pra festa quando quiser)
@@ -2536,7 +2610,9 @@ let fechouEm=0;function fechaRecado(){fechouEm=Date.now();if(!rBox)return;const 
 let ultFala=0;
 const aparece=()=>{ultFala=Date.now();fala(quem())};
 function recado(){
-  setTimeout(aparece,1500+Math.random()*2500);
+  // a primeira fala de cada manhã, noite ou madrugada é uma saudação
+  setTimeout(()=>{const per=periodo(),k=new Date().toDateString()+per;
+    if(SAUDA[per]&&localStorage.btsSaudacao!==k){const [n,t]=um(SAUDA[per]);localStorage.btsSaudacao=k;ultFala=Date.now();fala(n,[t])}else aparece()},1500+Math.random()*2500);
   const proximo=()=>setTimeout(()=>{if(!rBox&&Date.now()-ultFala>30000&&Date.now()-fechouEm>300000)aparece();proximo()},60000+Math.random()*60000);
   proximo();
 }
@@ -2548,7 +2624,7 @@ function palcoTopo(){
   const topo=document.querySelector(".topo");if(!topo)return;
   const p=document.createElement("div");p.className="topo-palco";p.setAttribute("aria-hidden","true");
   p.innerHTML=NOMES.map(()=>`<canvas width="112" height="168"></canvas>`).join("");
-  topo.append(p);const cvs=[...p.querySelectorAll("canvas")];cvs.forEach((c,k)=>bonecoVivo(c,NOMES[k],k));
+  topo.append(p);const cvs=[...p.querySelectorAll("canvas")];cvs.forEach((c,k)=>bonecoVivo(c,NOMES[k],k));window.btsPalco=cvs;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   // entrada: um de cada vez, andando pela direita até o seu lugar (Jung Kook primeiro, RM por último)
   const DUR=1300,PASSO=260;
@@ -2747,6 +2823,7 @@ function paginaAniversario(){
       <div class="dia-bloco bolo-bloco">
         <h2>Apague as velas</h2>
         <p class="dia-sub" id="bolo-txt">Sete velas, uma de cada membro. Toque nelas para apagar.</p>
+        <div class="pedido-antigo" id="pedido-antigo" hidden></div>
         <div class="bolo">
           <div class="velas">${velas}</div>
           <div class="camada c3"></div><div class="camada c2"><span class="nome-bolo">Daphine</span></div><div class="camada c1"></div><div class="prato"></div>
@@ -2839,6 +2916,15 @@ function montaPedido(sec){
   const reler=a=>{const d=document.createElement("details");d.innerHTML=`<summary>Reler o pedido de ${a}</summary><p>${esc(ped[a])}</p>`;cx.append(d)};
   const feito=()=>{form.hidden=true;info.textContent="Seu pedido já está lá em cima. Ele fica guardado aqui pra você reler.";reler(ano)};
   Object.keys(ped).filter(a=>+a<ano).forEach(reler);
+  // o pedido do ano passado aparece em cima do bolo, antes das velas
+  const antigo=ped[ano-1],antBox=sec.querySelector("#pedido-antigo");
+  if(antigo&&antBox){antBox.hidden=false;
+    antBox.innerHTML=`<small>No ano passado, você pediu:</small><q></q><span class="pedido-botoes"><small>Realizou?</small><button type="button" data-r="1">Realizou!</button><button type="button" data-r="0">Ainda não</button></span>`;
+    antBox.querySelector("q").textContent=antigo;
+    const chave="btsPedidoRealizou_"+(ano-1);
+    const resp=r=>{antBox.querySelector(".pedido-botoes").innerHTML=`<small>${r==="1"?"Que demais! Agora é pedir o próximo.":"Ainda dá tempo. E hoje tem pedido novo."}</small>`};
+    if(localStorage[chave])resp(localStorage[chave]);
+    antBox.querySelectorAll("button").forEach(b=>b.onclick=()=>{localStorage[chave]=b.dataset.r;resp(b.dataset.r);if(b.dataset.r==="1")burst(2500)})}
   if(ped[ano])feito();
   form.onsubmit=e=>{e.preventDefault();const t=campo.value.trim();if(!t){campo.value="";campo.focus();return}
     ped[ano]=t;localStorage.btsPedidos=JSON.stringify(ped);
@@ -2889,7 +2975,7 @@ function montaFoto(sec){
 function montaAniversario(sec){
   const topo=document.querySelector(".topo-niver"),bts=[...topo.querySelectorAll(".festa-membro")];
   montaCartas(sec);montaFoto(sec);const abrePedido=montaPedido(sec);
-  bts.forEach((b,k)=>bonecoVivo(b.querySelector("canvas"),b.dataset.n,k));
+  bts.forEach((b,k)=>bonecoVivo(b.querySelector("canvas"),b.dataset.n,k));window.btsPalco=bts.map(b=>b.querySelector("canvas"));
   const letra=topo.querySelector("#festa-letra"),bCantar=topo.querySelector("#festa-cantar");
   let musica=null,player=null,notas=null;
   const NOTA='<svg viewBox="0 0 8 10" aria-hidden="true"><path fill="currentColor" d="M3 0h5v3H5v5H4v1H3v1H1V9H0V7h1V6h2z"/></svg>',CORN=["#ffd34a","#ff8fc4","#8fd6ff","#c9a8ff"];
@@ -2897,7 +2983,7 @@ function montaAniversario(sec){
   // tocar num deles: ele faz um coração
   bts.forEach(b=>b.onclick=()=>{const c=b.querySelector("canvas");c._canta={pose:"heart"};notinha(b);clearTimeout(b._t);b._t=setTimeout(()=>{c._canta=null},1100)});
   // os sete dançando: mais rápido, com notinhas saindo
-  const dancar=on=>{bts.forEach(b=>b.querySelector("canvas")._rapido=on);clearInterval(notas);
+  const dancar=on=>{if(window.btsArmy)btsArmy(on,true);bts.forEach(b=>b.querySelector("canvas")._rapido=on);clearInterval(notas);
     if(on)notas=setInterval(()=>notinha(bts[Math.random()*bts.length|0]),320)};
   const acabou=()=>{dancar(false);bCantar.disabled=false;bCantar.querySelector("span").textContent="Ouvir de novo";letra.textContent="Agora apague as velas!";burst(2500)};
   // sem o "Abrir jogo.bat" o YouTube não toca aqui: fica a caixinha de música
@@ -3023,7 +3109,10 @@ function abertura(depois){
     paras=cvs.map((c,k)=>bonecoVivo(c,NOMES[k],k));
     t+=6*PASSO+ANDA+250;
     em(t,()=>el.classList.add("falando"));
-    AB_FALAS.forEach(([q,txt,ms])=>{em(t,()=>diz(q,txt,ms));t+=ms});
+    const falas=AB_FALAS.map(f=>f.slice()),per=periodo();
+    falas[0][1]={manha:"Bom dia, Daphine!",noite:"Boa noite, Daphine!",madrugada:"Ainda acordada, Daphine?"}[per]||falas[0][1];
+    if(per==="madrugada")falas[3][1]="Uma dancinha e cama, hein?";
+    falas.forEach(([q,txt,ms])=>{em(t,()=>diz(q,txt,ms));t+=ms});
     em(t,()=>{el.classList.remove("falando");el.classList.add("dancando");fala.innerHTML="";spans.forEach(s=>s.classList.remove("fala"))});
     AB_DANCA.forEach(p=>{em(t,()=>cvs.forEach(c=>c._canta={pose:p}));t+=330});
     em(t+250,sai)};
@@ -3104,6 +3193,7 @@ function abre(id){
   if(atual==="quiz"&&window.btsQuizPausa)btsQuizPausa();
   if(atual==="musicas"&&window.btsMusicaPausa)btsMusicaPausa();
   folhas.forEach(f=>f.hidden=f.id!==id);
+  if(atual!==null){const nova=folhas.find(f=>f.id===id);if(nova){nova.classList.remove("virando");void nova.offsetWidth;nova.classList.add("virando")}}
   links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"true":"false"));
   if(id==="jogo"&&window.btsRetoma)btsRetoma();
   if(id==="membros"&&window.btsAjustaVersos)requestAnimationFrame(btsAjustaVersos);
@@ -3172,6 +3262,120 @@ addEventListener("pointermove",e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive
 document.addEventListener("visibilitychange",()=>document.hidden?desliga():liga());
 calmo.addEventListener&&calmo.addEventListener("change",()=>calmo.matches?(desliga(),quadro(performance.now())):liga());
 tamanho();quadro(performance.now());liga();
+})();
+</script>
+<script>
+/* ARMY Bomb, céu da madrugada e a palavra mágica "borahae" */
+(()=>{
+const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const poseTodos=pose=>(window.btsPalco||[]).forEach(c=>c._canta=pose?{pose}:null);
+
+/* ---------- madrugada: céu de noite com lua ---------- */
+if(window.btsPeriodo&&btsPeriodo()==="madrugada"){
+  document.body.classList.add("noite");
+  document.body.insertAdjacentHTML("afterbegin",`<div class="ceu-noite" aria-hidden="true"></div><svg class="lua" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff3c4" d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2z"/><path fill="#0a0420" d="M6 1h3v1h1v1h1v3h-1v1H9v1H6V7H5V5H4V2h2z" opacity=".92"/></svg>`);
+}
+
+/* ---------- ARMY Bomb: acende a página de roxo e os sete acenam ---------- */
+const luz=document.createElement("div");luz.className="army-luz";luz.setAttribute("aria-hidden","true");document.body.append(luz);
+let acesa=false,aceno=null,porMusica=false;
+function btsArmy(on,musica){
+  if(musica){if(on&&acesa)return;if(!on&&!porMusica)return;porMusica=on}else porMusica=false;
+  acesa=on;document.body.classList.toggle("army-on",on);
+  document.querySelectorAll(".army").forEach(b=>{b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Apagar o ARMY Bomb":"Acender o ARMY Bomb")});
+  clearInterval(aceno);
+  if(on&&!calmo&&!musica){let k=0;aceno=setInterval(()=>poseTodos(++k%2?"up":"idle"),420)}
+  else if(!musica)poseTodos(null);
+}
+window.btsArmy=btsArmy;
+function poeBotao(){
+  const topo=document.querySelector(".topo");if(!topo||topo.querySelector(".army"))return;
+  const b=document.createElement("button");b.type="button";b.className="army";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Acender o ARMY Bomb");b.title="ARMY Bomb";
+  b.innerHTML=`<svg viewBox="0 0 24 30" aria-hidden="true"><rect x="10" y="17" width="4" height="12" rx="1.5" fill="#1a0b33" stroke="#e9dcff" stroke-width="1.2"/><rect x="8" y="16" width="8" height="3" rx="1" fill="#e9dcff"/><circle class="vidro" cx="12" cy="9" r="7.5"/><path d="M9.5 6.5v5l2-1.2v-2.6zM14.5 6.5v5l-2-1.2v-2.6z" fill="#fff" opacity=".85"/></svg>`;
+  b.onclick=()=>btsArmy(!acesa);topo.append(b);
+}
+poeBotao();new MutationObserver(poeBotao).observe(document.querySelector(".topo")||document.body,{childList:true});
+
+/* ---------- borahae: digitando, ou tocando 7 vezes no título ---------- */
+let buf="",toques=[];
+function borahae(){
+  if(document.querySelector(".borahae"))return;
+  const novo=localStorage.btsBorahae!=="1";localStorage.btsBorahae="1";dispatchEvent(new Event("btsConquista"));
+  const el=document.createElement("div");el.className="borahae";el.setAttribute("role","status");
+  el.innerHTML=`${calmo?"":'<canvas aria-hidden="true"></canvas>'}<div class="borahae-txt"><b>Borahae!</b><small>"I purple you": a palavra que o V inventou em 2016, num encontro com o ARMY. Quer dizer te amar por muito, muito tempo.</small></div>`;
+  document.body.append(el);poseTodos("heart");
+  let id=0;const cv=el.querySelector("canvas");
+  if(cv){const c=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight,C=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],cores=["#a259ff","#c9a2ff","#7b3fd1","#e2c8ff","#ff8fc4"];
+    const ps=Array.from({length:70},()=>({x:Math.random()*W,y:-Math.random()*H,v:90+Math.random()*160,s:3+Math.random()*4|0,cor:cores[Math.random()*5|0],o:Math.random()*6.28}));let ult=performance.now();
+    const f=t=>{const dt=Math.min(.05,(t-ult)/1000);ult=t;c.clearRect(0,0,W,H);
+      for(const p of ps){p.y+=p.v*dt;if(p.y>H+40){p.y=-40;p.x=Math.random()*W}const x=Math.round(p.x+Math.sin(t/500+p.o)*14);c.fillStyle=p.cor;
+        C.forEach((l,yy)=>[...l].forEach((ch,xx)=>{if(ch==="X")c.fillRect(x+xx*p.s,Math.round(p.y)+yy*p.s,p.s,p.s)}))}
+      id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}
+  setTimeout(()=>{el.classList.add("some");setTimeout(()=>{cancelAnimationFrame(id);el.remove();if(!acesa)poseTodos(null)},600)},novo?5200:4000);
+}
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1)return;
+  if(e.target.closest&&e.target.closest("input,textarea,[contenteditable]"))return;
+  if(window.btsJogando&&btsJogando())return;
+  buf=(buf+e.key.toLowerCase()).slice(-7);if(buf==="borahae"){buf="";borahae()}});
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".topo h1"))return;const t=Date.now();toques=toques.filter(x=>t-x<4000);toques.push(t);
+  if(toques.length>=7){toques=[];borahae()}});
+window.btsBorahae=borahae;
+
+/* ---------- estrelas cadentes na madrugada ---------- */
+if(document.body.classList.contains("noite"))document.body.insertAdjacentHTML("afterbegin",[[78,8,"1s"],[55,22,"4.5s"],[92,40,"7s"]].map(([x,y,d])=>`<i class="cadente" aria-hidden="true" style="--x:${x}%;--y:${y}%;--d:${d}"></i>`).join(""));
+
+/* ---------- uma camada de canvas para cada efeito ---------- */
+const camada=id=>{const cv=document.createElement("canvas");cv.id=id;cv.className="efeito";cv.setAttribute("aria-hidden","true");document.body.append(cv);
+  const c=cv.getContext("2d"),t={cv,c,W:0,H:0};const tam=()=>{const dpr=Math.min(2,devicePixelRatio||1);t.W=innerWidth;t.H=innerHeight;cv.width=t.W*dpr;cv.height=t.H*dpr;c.setTransform(dpr,0,0,dpr,0,0)};
+  tam();addEventListener("resize",tam);return t};
+
+/* ---------- Natal: neve, gorrinho nos sete e pisca-pisca no topo ---------- */
+if(window.btsNatal&&!window.btsNiver){
+  const pisca=()=>{const topo=document.querySelector(".topo");if(!topo||topo.querySelector(".pisca"))return;
+    const cores=["#ff4f6d","#ffd34a","#5fd38a","#6fc3ff","#c9a2ff"];let svg="";
+    for(let i=0;i<24;i++){const x=12+i*43,y=10+Math.sin(i/23*Math.PI*4)*6+6;svg+=`<rect x="${x-2}" y="${y-7}" width="4" height="5" fill="#2e1259"/><circle cx="${x}" cy="${y+2}" r="5" fill="${cores[i%5]}" style="--k:${i%4}"/>`}
+    topo.insertAdjacentHTML("afterbegin",`<div class="pisca" aria-hidden="true"><svg viewBox="0 0 1040 46" preserveAspectRatio="none"><path d="M0 8 Q 130 26 260 8 T 520 8 T 780 8 T 1040 8" fill="none" stroke="#2e1259" stroke-width="2"/>${svg}</svg></div>`)};
+  pisca();
+  if(!calmo){const n=camada("neve");const fl=Array.from({length:Math.min(90,Math.round(innerWidth*innerHeight/14000))},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.02+Math.random()*.05,o:Math.random()*6.28}));
+    let ult=performance.now();const f=t=>{const dt=Math.min(.05,(t-ult)/1000);ult=t;const {c,W,H}=n;c.clearRect(0,0,W,H);c.fillStyle="rgba(255,255,255,.85)";
+      for(const p of fl){p.y+=p.v*dt*(1+p.r*.3);if(p.y>1.02){p.y=-.02;p.x=Math.random()}const x=p.x*W+Math.sin(t/1400+p.o)*18;c.beginPath();c.arc(x,p.y*H,p.r,0,6.29);c.fill()}
+      if(!document.hidden)requestAnimationFrame(f);else document.addEventListener("visibilitychange",()=>{ult=performance.now();requestAnimationFrame(f)},{once:true})};
+    requestAnimationFrame(f)}
+}
+
+/* ---------- Réveillon: fogos no fundo e "Feliz 2027" ---------- */
+if(window.btsReveillon&&!window.btsNiver){
+  const d=new Date(),novoAno=d.getMonth()===0?d.getFullYear():d.getFullYear()+1;
+  const h1=document.querySelector(".topo h1");
+  if(h1)h1.insertAdjacentHTML("beforeend",`<span class="ano-novo">${d.getMonth()===0?`Feliz ${novoAno}, Daphine!`:`Tchau, ${novoAno-1}! Vem aí ${novoAno}`}</span>`);
+  if(!calmo){const fg=camada("fogos"),cores=["#ffd34a","#ff6fae","#6fc3ff","#c9a2ff","#9bff8a","#ffffff"];let ps=[],prox=0,ult=performance.now();
+    const f=t=>{const dt=Math.min(.05,(t-ult)/1000);ult=t;const {c,W,H}=fg;
+      if(t>prox){prox=t+700+Math.random()*1300;const x=W*(.1+Math.random()*.8),y=H*(.05+Math.random()*.2),cor=cores[Math.random()*6|0],n=46;
+        for(let i=0;i<n;i++){const a=i/n*6.283,v=70+Math.random()*90;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:1,cor})}}
+      c.globalCompositeOperation="destination-out";c.fillStyle="rgba(0,0,0,.18)";c.fillRect(0,0,W,H);c.globalCompositeOperation="lighter";
+      ps=ps.filter(p=>(p.vida-=dt*.7)>0);
+      for(const p of ps){p.vy+=60*dt;p.vx*=.985;p.vy*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=Math.max(0,p.vida);c.fillStyle=p.cor;c.fillRect(p.x-1.5,p.y-1.5,3,3)}
+      c.globalAlpha=1;c.globalCompositeOperation="source-over";
+      if(!document.hidden)requestAnimationFrame(f);else document.addEventListener("visibilitychange",()=>{ult=performance.now();requestAnimationFrame(f)},{once:true})};
+    requestAnimationFrame(f)}
+}
+
+/* ---------- brilho seguindo o mouse; no celular, corações saem do dedo ---------- */
+if(!calmo){
+  let rs=null,ps=[],rodando=false,ultP=0;
+  const STAR=[".X.","XXX",".X."],HEART=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],cores=["#c9a2ff","#ffd34a","#ff8fc4","#ffffff","#a259ff"];
+  const solta=(x,y,n,forma,forca)=>{if(!rs)rs=camada("rastro");for(let i=0;i<n;i++){const a=Math.random()*6.283,v=forca*(.3+Math.random()*.7);
+      ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-forca*.4,vida:1,s:forma===HEART?2+Math.random()*2|0:2,forma,cor:cores[Math.random()*5|0]})}
+    if(!rodando){rodando=true;let ult=performance.now();const f=t=>{const dt=Math.min(.05,(t-ult)/1000);ult=t;const {c,W,H}=rs;c.clearRect(0,0,W,H);
+      ps=ps.filter(p=>(p.vida-=dt*1.4)>0);
+      for(const p of ps){p.vy+=90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=p.vida;c.fillStyle=p.cor;const m=p.forma,w=m[0].length;
+        m.forEach((l,yy)=>{for(let xx=0;xx<w;xx++)if(l[xx]==="X")c.fillRect(Math.round(p.x+(xx-w/2)*p.s),Math.round(p.y+(yy-m.length/2)*p.s),p.s,p.s)})}
+      c.globalAlpha=1;if(ps.length)requestAnimationFrame(f);else{rodando=false;c.clearRect(0,0,W,H)}};requestAnimationFrame(f)}};
+  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const t=performance.now();if(t-ultP<45)return;ultP=t;solta(e.clientX,e.clientY,1,STAR,40)},{passive:true});
+  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;solta(e.clientX,e.clientY,7,HEART,140)},{passive:true});
+}
 })();
 </script>
 </body>
