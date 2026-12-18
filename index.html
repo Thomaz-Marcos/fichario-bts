@@ -1241,7 +1241,7 @@
     @keyframes vira-folha{from{transform:perspective(1600px) rotateY(-16deg) translateX(-14px);opacity:.25}}}
   /* ===== camadas de efeitos: neve, fogos e brilho do dedo ===== */
   .efeito{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-  #neve{z-index:44}#fogos{z-index:-1}#rastro{z-index:96}
+  #neve{z-index:-1}#fogos{z-index:-1}#rastro{z-index:96}
   /* pisca-pisca de Natal no topo */
   .pisca{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none;overflow:hidden}
   .pisca svg{display:block;width:100%;height:100%}
@@ -2612,7 +2612,7 @@ const aparece=()=>{ultFala=Date.now();fala(quem())};
 function recado(){
   // a primeira fala de cada manhã, noite ou madrugada é uma saudação
   setTimeout(()=>{const per=periodo(),k=new Date().toDateString()+per;
-    if(SAUDA[per]&&localStorage.btsSaudacao!==k){const [n,t]=um(SAUDA[per]);localStorage.btsSaudacao=k;ultFala=Date.now();fala(n,[t])}else aparece()},1500+Math.random()*2500);
+    if(SAUDA[per]&&localStorage.btsSaudacao!==k){const [n,t]=um(SAUDA[per]);localStorage.btsSaudacao=k;ultFala=Date.now();fala(n,[t])}else aparece()},(matchMedia("(max-width:760px)").matches?20000:1500)+Math.random()*2500);
   const proximo=()=>setTimeout(()=>{if(!rBox&&Date.now()-ultFala>30000&&Date.now()-fechouEm>300000)aparece();proximo()},60000+Math.random()*60000);
   proximo();
 }
@@ -3215,7 +3215,7 @@ let W=0,H=0,dpr=1,parts=[],mx=0,my=0,tx=0,ty=0,ult=performance.now(),rodando=fal
 const CORACAO=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."];
 const festa=document.body.classList.contains("niver");
 function novo(inicio){
-  const r=Math.random(),tipo=festa?(r<.55?"confete":r<.72?"balao":r<.85?"brilho":"luz"):(r<.6?"luz":r<.82?"brilho":"coracao");
+  const r=Math.random(),tipo=window.btsNatal&&!festa?"luz":festa?(r<.55?"confete":r<.72?"balao":r<.85?"brilho":"luz"):(r<.6?"luz":r<.82?"brilho":"coracao");
   return {tipo,x:Math.random()*W,y:inicio?Math.random()*H:H+40,
     z:.3+Math.random()*.7,                       // profundidade: perto = maior, mais rápido, mexe mais com o mouse
     r:tipo==="luz"?18+Math.random()*46:tipo==="brilho"?1.5+Math.random()*2:3+Math.random()*2,
@@ -3362,7 +3362,7 @@ if(window.btsReveillon&&!window.btsNiver){
     requestAnimationFrame(f)}
 }
 
-/* ---------- brilho seguindo o mouse; no celular, corações saem do dedo ---------- */
+/* ---------- no celular, corações saem do dedo ---------- */
 if(!calmo){
   let rs=null,ps=[],rodando=false,ultP=0;
   const STAR=[".X.","XXX",".X."],HEART=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],cores=["#c9a2ff","#ffd34a","#ff8fc4","#ffffff","#a259ff"];
@@ -3373,7 +3373,6 @@ if(!calmo){
       for(const p of ps){p.vy+=90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=p.vida;c.fillStyle=p.cor;const m=p.forma,w=m[0].length;
         m.forEach((l,yy)=>{for(let xx=0;xx<w;xx++)if(l[xx]==="X")c.fillRect(Math.round(p.x+(xx-w/2)*p.s),Math.round(p.y+(yy-m.length/2)*p.s),p.s,p.s)})}
       c.globalAlpha=1;if(ps.length)requestAnimationFrame(f);else{rodando=false;c.clearRect(0,0,W,H)}};requestAnimationFrame(f)}};
-  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const t=performance.now();if(t-ultP<45)return;ultP=t;solta(e.clientX,e.clientY,1,STAR,40)},{passive:true});
   addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;solta(e.clientX,e.clientY,7,HEART,140)},{passive:true});
 }
 })();
